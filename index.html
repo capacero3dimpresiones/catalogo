@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catálogo</title>
+<link rel="icon" type="image/svg+xml" href="fotos/logo.svg">
 <style>
   :root{
     --bg:#faf7f2; --card:#ffffff; --ink:#1f1d1a; --muted:#6b655d; --line:#e8e2d8;
@@ -12,7 +13,7 @@
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  body{overflow-x:clip;margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
   img{max-width:100%;display:block}
   button,input,select,textarea{font:inherit;color:inherit}
   button{cursor:pointer}
@@ -23,7 +24,7 @@
   .top{position:sticky;top:0;z-index:30;background:rgba(250,247,242,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .top .wrap{display:flex;align-items:center;gap:14px;height:64px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:1.1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .logo{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;flex:none}
+  .logo{width:42px;height:42px;border-radius:50%;flex:none}
   .search{flex:1;position:relative;max-width:460px;margin-left:auto}
   .search input{width:100%;height:42px;border:1px solid var(--line);border-radius:999px;padding:0 16px 0 40px;background:#fff;outline:none}
   .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
@@ -33,7 +34,11 @@
   .cart-count[data-n="0"]{background:#555}
 
   /* ---------- Portada ---------- */
-  .hero{padding:56px 0 40px}
+  .hero{padding-top:56px;padding-bottom:40px;display:flex;align-items:center;gap:36px}
+  .hero-logo{width:200px;height:200px;flex:none;border-radius:50%;box-shadow:var(--shadow)}
+  .hero-txt{flex:1;min-width:0}
+  .btn.btn-ig{background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af);border:none;color:#fff}
+  .btn.btn-ig:hover{filter:brightness(.92)}
   .hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
   .hero p{font-size:1.1rem;color:var(--muted);margin:0 0 24px;max-width:600px}
   .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
@@ -49,7 +54,7 @@
   .sec-sub{color:var(--muted);margin:0 0 20px}
 
   /* ---------- Índice ---------- */
-  .indice{padding:10px 0 40px}
+  .indice{padding-top:10px;padding-bottom:40px}
   .idx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
   .idx-card{text-align:left;border:1px solid var(--line);background:#fff;border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:6px;transition:transform .12s,box-shadow .12s}
   .idx-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
@@ -81,7 +86,7 @@
   .cat-head p{margin:0;font-size:.88rem;color:var(--muted)}
   .cat-head .to-top{margin-left:auto;font-size:.85rem;color:var(--muted);background:none;border:none;white-space:nowrap}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
+  .card{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
   .card:hover{box-shadow:var(--shadow)}
   .card-img{position:relative;border:none;padding:0;background:#f3efe8;aspect-ratio:1/1;overflow:hidden}
   .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
@@ -92,7 +97,7 @@
   .badge.pers{background:#fff6d6;color:#7a5d00}
   .card-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
   .card-cat{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-  .card-name{font-weight:700;font-size:1rem;margin:0;background:none;border:none;padding:0;text-align:left}
+  .card-name{overflow-wrap:anywhere;font-weight:700;font-size:1rem;margin:0;background:none;border:none;padding:0;text-align:left}
   .card-meta{font-size:.82rem;color:var(--muted);margin:0}
   .card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:10px}
   .price{font-weight:800;font-size:1.1rem}
@@ -124,7 +129,7 @@
   .dl dt{color:var(--muted)}
   .dl dd{margin:0}
   .colores{display:flex;gap:8px;flex-wrap:wrap}
-  .color-opt{height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.88rem}
+  .color-opt{min-height:34px;padding:6px 12px;text-align:left;line-height:1.2;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:.88rem}
   .color-opt.on{border-color:var(--ink);background:var(--ink);color:#fff}
   .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden}
   .qty button{width:36px;height:36px;border:none;background:#fff;font-size:1.1rem}
@@ -135,7 +140,8 @@
 
   /* Carrito */
   .drawer{position:fixed;z-index:60;top:0;right:0;height:100%;width:min(420px,100vw);background:#fff;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .25s}
-  .drawer.open{transform:none}
+  .drawer{visibility:hidden;transition:transform .25s,visibility .25s}
+  .drawer.open{transform:none;visibility:visible}
   .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
   .drawer-head h3{margin:0}
   .drawer-head .x{position:static;box-shadow:none;background:#f3efe8}
@@ -155,7 +161,7 @@
   .cart-empty{text-align:center;color:var(--muted);padding:50px 10px}
 
   /* Aviso y botón subir */
-  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .2s;z-index:80}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);width:max-content;max-width:calc(100vw - 32px);text-align:center;background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:all .2s;z-index:80}
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .up{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:none;background:#fff;box-shadow:var(--shadow);font-size:1.2rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
   .up.show{opacity:1;pointer-events:auto}
@@ -169,15 +175,24 @@
     .brand{flex:1}
     .search{order:3;max-width:none;flex-basis:100%}
     .cart-btn .lbl{display:none}
-    .hero{padding:34px 0 26px}
-    .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .hero{padding-top:28px;padding-bottom:26px;flex-direction:column-reverse;align-items:flex-start;gap:18px}
+    .hero-logo{width:120px;height:120px}
+    .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .idx-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .idx-card{padding:12px}
+    .filtros{padding:12px}
+    .f-row{gap:12px}
+    .f-field{flex-wrap:wrap;width:100%}
+    .f-field input[type=range]{flex:1;min-width:0}
+    .f-field strong{min-width:0}
+    .toast{border-radius:14px}
+    .modal-actions .row .btn{min-width:0}
     .card-body{padding:10px}
     .card-foot{flex-direction:column;align-items:stretch}
     .btn-add{width:100%}
-    .modal{grid-template-columns:1fr;top:auto;bottom:0;transform:translate(-50%,10%);width:100vw;max-height:94vh;border-radius:18px 18px 0 0}
+    .modal{grid-template-columns:1fr;top:auto;bottom:0;transform:translate(-50%,10%);width:100vw;max-height:94vh;max-height:94dvh;border-radius:18px 18px 0 0}
     .modal.open{transform:translate(-50%,0)}
     .modal-img{aspect-ratio:4/3}
-    .f-field input[type=range]{width:120px}
     .cat-head .to-top{display:none}
   }
 </style>
@@ -193,9 +208,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#inicio">
-      <span class="logo">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
-      </span>
+      <img class="logo" src="fotos/logo.svg" alt="">
       <span id="brandName"></span>
     </a>
     <label class="search">
@@ -212,12 +225,15 @@
 
 <main id="inicio">
   <section class="hero wrap">
-    <h1 id="heroName"></h1>
-    <p id="heroSlogan"></p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#indice">Ver catálogo</a>
-      <a class="btn" href="#como-pedir">Cómo hacer un pedido</a>
+    <div class="hero-txt">
+      <h1 id="heroName"></h1>
+      <p id="heroSlogan"></p>
+      <div class="hero-actions" id="heroActions">
+        <a class="btn btn-primary" href="#indice">Ver catálogo</a>
+        <a class="btn" href="#como-pedir">Cómo hacer un pedido</a>
+      </div>
     </div>
+    <img class="hero-logo" src="fotos/logo.svg" alt="Logo de Capa Cero">
   </section>
 
   <section class="indice wrap" id="indice">
@@ -307,7 +323,7 @@ const CONFIG = {
   nombre: "Capa Cero",         // ← poné acá el nombre cuando lo tengas
   eslogan: "Diseños impresos en 3D, hechos a pedido en General Alvear.",
   whatsapp: "5492625406402",            // Ej: "5492625123456"  (54 + 9 + característica sin 0 + número sin 15)
-  instagram: "",           // Ej: "mi_emprendimiento" (sin @). Dejar vacío si no tenés.
+  instagram: "capacero.3d_imp",           // Ej: "mi_emprendimiento" (sin @). Dejar vacío si no tenés.
   ubicacion: "General Alvear, Mendoza",
   actualizado: "Diciembre 2026",
 };
@@ -522,8 +538,10 @@ $("#heroSlogan").textContent = CONFIG.eslogan;
 $("#footName").textContent = CONFIG.nombre;
 $("#footUbic").textContent = CONFIG.ubicacion;
 $("#footAct").textContent = CONFIG.actualizado;
+if (CONFIG.instagram) $("#heroActions").insertAdjacentHTML("beforeend",
+  `<a class="btn btn-ig" href="https://instagram.com/${esc(CONFIG.instagram)}" target="_blank" rel="noopener">📷 @${esc(CONFIG.instagram)}</a>`);
 $("#footContact").innerHTML =
-  (CONFIG.whatsapp ? `WhatsApp: <a href="https://wa.me/${esc(CONFIG.whatsapp)}" target="_blank" rel="noopener">+${esc(CONFIG.whatsapp)}</a><br>` : "") +
+  (CONFIG.whatsapp ? `<a href="https://wa.me/${esc(CONFIG.whatsapp)}" target="_blank" rel="noopener">Escribinos por WhatsApp</a><br>` : "") +
   (CONFIG.instagram ? `Instagram: <a href="https://instagram.com/${esc(CONFIG.instagram)}" target="_blank" rel="noopener">@${esc(CONFIG.instagram)}</a>` : "");
 
 /* ---------- Estado de filtros ---------- */
